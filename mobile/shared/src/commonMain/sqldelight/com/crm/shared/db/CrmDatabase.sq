@@ -1,0 +1,58 @@
+-- Companies
+CREATE TABLE IF NOT EXISTS CompanyEntity (
+    id INTEGER NOT NULL PRIMARY KEY,
+    name TEXT NOT NULL,
+    domain TEXT NOT NULL DEFAULT '',
+    industry TEXT NOT NULL DEFAULT '',
+    address TEXT NOT NULL DEFAULT '',
+    created_at TEXT NOT NULL DEFAULT '',
+    updated_at TEXT NOT NULL DEFAULT '',
+    last_synced INTEGER NOT NULL DEFAULT 0
+);
+
+-- Contacts
+CREATE TABLE IF NOT EXISTS ContactEntity (
+    id INTEGER NOT NULL PRIMARY KEY,
+    name TEXT NOT NULL,
+    email TEXT NOT NULL DEFAULT '',
+    phone TEXT NOT NULL DEFAULT '',
+    company_id INTEGER,
+    company_json TEXT,
+    notes TEXT NOT NULL DEFAULT '',
+    created_at TEXT NOT NULL DEFAULT '',
+    updated_at TEXT NOT NULL DEFAULT '',
+    last_synced INTEGER NOT NULL DEFAULT 0
+);
+
+-- Deals
+CREATE TABLE IF NOT EXISTS DealEntity (
+    id INTEGER NOT NULL PRIMARY KEY,
+    title TEXT NOT NULL,
+    value REAL NOT NULL DEFAULT 0.0,
+    currency TEXT NOT NULL DEFAULT 'USD',
+    stage TEXT NOT NULL DEFAULT 'lead',
+    contact_id INTEGER,
+    contact_json TEXT,
+    company_id INTEGER,
+    company_json TEXT,
+    expected_close_date TEXT,
+    created_at TEXT NOT NULL DEFAULT '',
+    updated_at TEXT NOT NULL DEFAULT '',
+    last_synced INTEGER NOT NULL DEFAULT 0
+);
+
+-- Tasks
+CREATE TABLE IF NOT EXISTS TaskEntity (
+    id INTEGER NOT NULL PRIMARY KEY,
+    title TEXT NOT NULL,
+    description TEXT NOT NULL DEFAULT '',
+    due_date TEXT,
+    completed INTEGER NOT NULL DEFAULT 0,
+    deal_id INTEGER,
+    deal_json TEXT,
+    contact_id INTEGER,
+    contact_json TEXT,
+    created_at TEXT NOT NULL DEFAULT '',
+    updated_at TEXT NOT NULL DEFAULT '',
+    last_synced INTEGER NOT NULL DEFAULT 0
+);

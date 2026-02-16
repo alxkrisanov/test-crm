@@ -1,0 +1,15 @@
+selectAll:
+SELECT * FROM ContactEntity ORDER BY name ASC;
+
+selectById:
+SELECT * FROM ContactEntity WHERE id = ?;
+
+insertOrReplace:
+INSERT OR REPLACE INTO ContactEntity(id, name, email, phone, company_id, company_json, notes, created_at, updated_at, last_synced)
+VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+
+deleteById:
+DELETE FROM ContactEntity WHERE id = ?;
+
+deleteAll:
+DELETE FROM ContactEntity;

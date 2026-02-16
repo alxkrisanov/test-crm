@@ -1,0 +1,15 @@
+selectAll:
+SELECT * FROM TaskEntity ORDER BY created_at DESC;
+
+selectById:
+SELECT * FROM TaskEntity WHERE id = ?;
+
+insertOrReplace:
+INSERT OR REPLACE INTO TaskEntity(id, title, description, due_date, completed, deal_id, deal_json, contact_id, contact_json, created_at, updated_at, last_synced)
+VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+
+deleteById:
+DELETE FROM TaskEntity WHERE id = ?;
+
+deleteAll:
+DELETE FROM TaskEntity;

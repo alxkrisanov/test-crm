@@ -1,0 +1,15 @@
+selectAll:
+SELECT * FROM CompanyEntity ORDER BY name ASC;
+
+selectById:
+SELECT * FROM CompanyEntity WHERE id = ?;
+
+insertOrReplace:
+INSERT OR REPLACE INTO CompanyEntity(id, name, domain, industry, address, created_at, updated_at, last_synced)
+VALUES (?, ?, ?, ?, ?, ?, ?, ?);
+
+deleteById:
+DELETE FROM CompanyEntity WHERE id = ?;
+
+deleteAll:
+DELETE FROM CompanyEntity;

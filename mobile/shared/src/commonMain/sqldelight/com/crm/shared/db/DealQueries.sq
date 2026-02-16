@@ -1,0 +1,15 @@
+selectAll:
+SELECT * FROM DealEntity ORDER BY created_at DESC;
+
+selectById:
+SELECT * FROM DealEntity WHERE id = ?;
+
+insertOrReplace:
+INSERT OR REPLACE INTO DealEntity(id, title, value, currency, stage, contact_id, contact_json, company_id, company_json, expected_close_date, created_at, updated_at, last_synced)
+VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+
+deleteById:
+DELETE FROM DealEntity WHERE id = ?;
+
+deleteAll:
+DELETE FROM DealEntity;
